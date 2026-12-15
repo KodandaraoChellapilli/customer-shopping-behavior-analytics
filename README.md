@@ -46,15 +46,25 @@ pip install pandas jupyter sqlalchemy psycopg2-binary pymysql
 jupyter notebook dataset/customershppinganalysisbehavior.ipynb
 ```
 
-The analysis and cleaning cells run without a database. The last cells write to local PostgreSQL and MySQL servers. Before running them, set your own connection details in those cells and create a `customer_behavior` database on each server. Use environment variables for credentials, and never commit real ones.
+The analysis and cleaning cells run without a database. The last cells write to local PostgreSQL and MySQL servers. Create a `customer_behavior` database on each, then set credentials as environment variables before starting Jupyter:
+
+```bash
+export PG_USER=...  PG_PASSWORD=...        # optional: PG_HOST, PG_PORT, PG_DATABASE
+export MYSQL_USER=... MYSQL_PASSWORD=...   # optional: MYSQL_HOST, MYSQL_PORT, MYSQL_DATABASE
+```
+
+On Windows PowerShell use `$env:PG_USER = "..."`. Never commit real credentials.
 
 ## Limitations
 
 - The repository contains data preparation only. There are no SQL analysis queries, statistical tests, models or dashboards yet, so no business findings are claimed.
 - The notebook was run on macOS, and its outputs reflect that environment.
 
+## Security note
+
+Earlier commits of this repository contained hardcoded local database passwords in the notebook. They have been removed from the current version, but they remain in git history. Do not reuse them anywhere.
+
 ## Next steps
 
 - Add SQL queries for revenue by category, season and age group, and subscriber versus non-subscriber spend.
 - Add a Power BI or Python dashboard on top of the cleaned table.
-- Move connection settings out of the notebook into environment variables.
